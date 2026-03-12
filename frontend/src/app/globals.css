@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #020617;
+  --bg-elevated: #0b1220;
+  --text-main: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(38, 242, 230, 0.12), transparent 34%),
+    radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.12), transparent 30%),
+    linear-gradient(120deg, var(--bg-base), var(--bg-elevated));
+  background-attachment: fixed;
+}
+
+@layer components {
+  .top-nav {
+    @apply sticky top-0 z-30 border-b border-cyan-200/10 bg-slate-950/65 backdrop-blur-xl;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-cyan-200/15 bg-slate-900/70 shadow-lg backdrop-blur;
+  }
+
+  .surface-muted {
+    @apply rounded-xl border border-slate-700/70 bg-slate-950/60;
+  }
+
+  .drawer-panel {
+    @apply border-l border-cyan-200/20 bg-slate-900/95 shadow-2xl backdrop-blur;
+  }
+
+  .button-soft {
+    @apply rounded-lg bg-cyan-300/20 px-3 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-300/30;
+  }
+
+  .button-muted {
+    @apply rounded-lg bg-slate-700/60 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700;
+  }
+
+  .icon-button {
+    @apply rounded-xl border border-cyan-300/30 bg-cyan-400/15 p-3 text-cyan-100 transition hover:bg-cyan-400/25;
+  }
+
+  .stat-chip {
+    @apply flex items-center justify-between rounded-xl border border-slate-700/70 bg-slate-950/55 px-3 py-2 text-sm;
+  }
+
+  .error-banner {
+    @apply rounded-xl border border-rose-300/40 bg-rose-400/15 px-4 py-3 text-sm text-rose-100;
+  }
+}
+
+.card-highlight {
+  animation: cardPulse 1.6s ease-out;
+}
+
+.notification-enter {
+  animation: notificationIn 0.55s ease-out;
+}
+
+.drawer-open {
+  animation: drawerIn 0.24s ease-out;
+}
+
+.bell-badge {
+  animation: bellPulse 0.4s ease-out;
+}
+
+@keyframes cardPulse {
+  0% {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(38, 242, 230, 0.45);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+@keyframes notificationIn {
+  0% {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerIn {
+  0% {
+    opacity: 0.9;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bellPulse {
+  0% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
